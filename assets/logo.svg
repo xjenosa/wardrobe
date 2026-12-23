@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <!-- Every PNG icon and splash image in this folder is an export of this drawing (ADR 0034). -->
+  <rect id="ground" width="1080" height="1080" fill="#FBF9F5"/>
+  <path id="hanger" d="M438.5 356A86.5 86.5 0 1 1 540 441.19V530M540 530L136.5 838.5H941.5Z" fill="none" stroke="#1B1A17" stroke-width="67" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle id="sun" cx="824" cy="386" r="79" fill="#E2A42C"/>
+  <path id="rays" d="M947 386H974M910.97 472.97L930.07 492.07M824 509V536M737.03 472.97L717.93 492.07M701 386H674M737.03 299.03L717.93 279.93M824 263V236M910.97 299.03L930.07 279.93" fill="none" stroke="#E2A42C" stroke-width="30" stroke-linecap="round"/>
+</svg>
