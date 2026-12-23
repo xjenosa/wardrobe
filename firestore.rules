@@ -1,0 +1,25 @@
+rules_version = '2';
+
+// A phone reaches only its own garments, at users/{uid}/garments/{id}, and
+// writes one only in the shape store.ts writes: its fields and no others, each
+// of its type and of a bounded size. Nothing else is open to anyone (ADR 0033).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isGarment(g) {
+      return g.keys().hasOnly(['name', 'category', 'warmth', 'style', 'favourite', 'photo', 'addedAt'])
+        && g.name is string && g.name.size() <= 1000
+        && g.category is string && g.category.size() <= 100
+        && (!('warmth' in g) || (g.warmth is string && g.warmth.size() <= 100))
+        && (!('style' in g) || (g.style is string && g.style.size() <= 100))
+        && (!('favourite' in g) || g.favourite is bool)
+        && (!('photo' in g) || (g.photo is string && g.photo.size() <= 200))
+        && g.addedAt is number;
+    }
+
+    match /users/{uid}/garments/{garment} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && isGarment(request.resource.data);
+    }
+  }
+}
